@@ -3,7 +3,7 @@
 Imports local LÖVE installations into normalized Moonstone runtime artifacts.
 
 The command layer is written in MoonScript and compiled to `build/src/` during
-`moon run build`; the build also stages the Lua import core there. The exported
+`moon run scripts/build.lua`; the build also stages the Lua import core there. The exported
 artifact therefore contains only compiled runtime code and runtime dependencies,
 while filesystem, staging, manifest, and store modules remain Lua because they
 primarily model explicit artifact operations.
@@ -11,12 +11,12 @@ primarily model explicit artifact operations.
 For local development, compile first, then run the entrypoint through Moonstone:
 
 ```bash
-moon run build
+moon run scripts/build.lua
 moon exec -- lua build/src/main.lua inspect /Applications/love.app
 moon exec -- lua build/src/main.lua import /Applications/love.app --version 11.5
 ```
 
-Run `moon run build` first. The importer uses Lua 5.4; this host runtime is independent of the LuaJIT runtime inside the LÖVE distribution.
+Run `moon run scripts/build.lua` first. The importer uses Lua 5.4; this host runtime is independent of the LuaJIT runtime inside the LÖVE distribution.
 
 The importer is intentionally ad-hoc about host input formats and strict about output:
 
@@ -54,7 +54,7 @@ Global install/run shape:
 
 ```bash
 moon add --global --tool moonstone/love-importer
-moon exec --global love-importer import /Applications/love.app --version 11.5
+moon exec --global -- love-importer import /Applications/love.app --version 11.5
 ```
 
 Outputs are written to `dist/love-importer/love-<version>-<target>/` by default and include:
@@ -85,10 +85,9 @@ manifest_version = 2
 name = "moonstone/love"
 constraint = "11.5"
 role = "runtime"
-
-[scripts]
-dev = "love ."
 ```
+
+Run the game with `moon exec -- love .`.
 
 The importer stages the complete `files/` root, builds an output-local registry, and delegates installation to `moon add --global --runtime`. It does not modify the CAS or rebuild the index itself. Unknown-provenance imports default to `publish_allowed = false`; `import-system` is always `local_only = true` and does not vendor dynamic library closure.
 
@@ -114,7 +113,7 @@ Moonstone contract: `moonstone:run("build", ...)`, `layout.libexec(...)`,
 
 ```bash
 moon sync
-moon run export
+moon exec -- ballad play partiture.lua
 ```
 
 ## Windows development and verification
@@ -122,7 +121,7 @@ moon run export
 Use a LÖVE directory containing `love.exe` and its DLLs, or the official ZIP:
 
 ```powershell
-moon run build
+moon run scripts/build.lua
 moon exec -- lua build/src/main.lua import C:/Downloads/love-11.5-win64.zip --version 11.5 --target x86_64-windows
 ```
 

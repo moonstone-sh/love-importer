@@ -22,7 +22,7 @@ def run(*args, env=None, failure=False):
     print(result.stdout)
     return result.stdout
 
-run('run', 'build')
+run('run', 'scripts/build.lua')
 if os.name != 'nt':
     subprocess.run(['bash', 'tests/smoke.sh'], cwd=repo, check=True, timeout=300)
 else:
