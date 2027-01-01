@@ -8,21 +8,21 @@ and writes the descriptor needed to use that runtime from a Moonstone project.
 
 ```sh
 moon add --global --tool moonstone/love-importer
-moon exec --global love-importer --help
+moon exec --global -- love-importer --help
 ```
 
 ## Import LÖVE
 
 ```sh
-moon exec --global love-importer inspect /Applications/love.app
-moon exec --global love-importer import /Applications/love.app --version 11.5
+moon exec --global -- love-importer inspect /Applications/love.app
+moon exec --global -- love-importer import /Applications/love.app --version 11.5
 ```
 
 For a verified downloaded macOS archive, clearing Gatekeeper quarantine is an
 explicit opt-in:
 
 ```sh
-moon exec --global love-importer import ~/Downloads/love-11.5-macos.zip \
+moon exec --global -- love-importer import ~/Downloads/love-11.5-macos.zip \
   --version 11.5 --clear-quarantine
 ```
 

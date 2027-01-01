@@ -35,7 +35,7 @@ build_app = ->
   local app
   app = c.create {
     name: "love-importer"
-    version: "0.1.15"
+    version: "0.1.16"
     description: "Import local LÖVE installations into Moonstone runtime artifacts."
 
     root: c.node {

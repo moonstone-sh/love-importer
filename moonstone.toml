@@ -2,7 +2,7 @@ manifest_version = 2
 
 [package]
 name = "moonstone/love-importer"
-version = "0.1.15"
+version = "0.1.16"
 kind = "bin"
 description = "Import local LÖVE installations into normalized Moonstone runtime artifacts"
 
@@ -14,11 +14,6 @@ url = "https://github.com/moonstone-sh/love-importer"
 name = "lua"
 version = "5.4"
 abi = "5.4"
-
-[scripts]
-build = "lua scripts/build.lua"
-export = "ballad play partiture.lua"
-test = "python3 tests/native_lifecycle.py"
 
 [[dependencies]]
 name = "moonstone/clingy"

@@ -7,7 +7,7 @@ return ballad.partiture(function(p)
 
 	local project = moonstone.project({ root = "." })
 
-	local build = moonstone:run("build", {
+	local build = moonstone:run("scripts/build.lua", {
 		inputs = {
 			"scripts/build.lua",
 			"src/main.moon",
